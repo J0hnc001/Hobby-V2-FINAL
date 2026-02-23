@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en", class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      </script>
+    <title>My Hobby: Listening To Music</title>
+    <link rel="stylesheet" href="Hobby 2.css">
+</head>
+
+<body class="light">
+
+    <nav>
+        <a href="Index.html">Home</a>
+        <a href="Hobby 1.html">Hobby 1</a>
+        <a href="Hobby 2.html">Hobby 2</a>
+        <a href="Hobby 3.html">Hobby 3</a>
+        <a href="Shop.html">Shop</a>
+        <button id="modeToggle" class="mode-btn">🌙 Dark Mode</button>
+    </nav>
+
+<div class="container">
+
+    <header>
+        <h1>My Hobby: <strong>Listening To Music</strong></h1>
+    </header>
+
+    <section>
+        <h2>What is this hobby?</h2>
+        <p>
+            Listening to music is the intentional hearing of sounds for enjoyment, analysis, or emotional regulation, engaging the brain's reward and emotion centers.
+        </p>
+
+        <h2>My experience</h2>
+        <p>
+            I've been listening to music since I was 11 or 12 when I got my first phone and headphones.
+        </p>
+
+        <h2>Why I like this hobby</h2>
+        <p>
+            It improves my mood, cures boredom, and helps me focus (or distracts me sometimes).
+        </p>
+    </section>
+
+    <section>
+        <h2>Picture Gallery</h2>
+        <h2>Here are some artists that I usually listen to</h2>
+
+        <div class="image-row">
+
+            <div class="image-item">
+                <p><strong>Heaven Pierce Her</strong></p>
+                <img src="Heaven pierce her.png" alt="Heaven Pierce Her">
+                <p class="caption">
+                    Heaven Pierce Her is a Finnish experimental rock/metal project by Hakita.
+                </p>
+                <p class="caption"><strong>Warning: Loud Volume</strong></p>
+                <audio controls>
+                    <source src="ultrakill-order-requiem-motif-made-with-Voicemod.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="image-item">
+                <p><strong>Kendrick Lamar</strong></p>
+                <img src="kendrick.png" alt="Kendrick Lamar">
+                <p class="caption">
+                    Kendrick Lamar is a critically acclaimed American rapper and producer.
+                </p>
+                <p class="caption"><strong>Warning: Loud Volume</strong></p>
+                <audio controls>
+                    <source src="kendrick luther.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="image-item">
+                <p><strong>Eminem</strong></p>
+                <img src="eminem.png" alt="Eminem">
+                <p class="caption">
+                    Eminem is one of the best-selling and most influential hip-hop artists ever.
+                </p>
+                <p class="caption"><strong>Warning: Loud Volume</strong></p>
+                <audio controls>
+                    <source src="mockingbird.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="image-item">
+                <p><strong>Key After Key</strong></p>
+                <img src="key after key.png" alt="Key After Key">
+                <p class="caption">
+                    Key After Key is a Texas-based video game composer known for Roblox music.
+                </p>
+                <p class="caption"><strong>Warning: Loud Volume</strong></p>
+                <audio controls>
+                    <source src="sensory overload.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <h2>Equipment / Tools I Use</h2>
+        <table>
+            <tr>
+                <th>Item</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td>Headphones</td>
+                <td>Listening to music</td>
+            </tr>
+            <tr>
+                <td>Phone</td>
+                <td>Portable audio player</td>
+            </tr>
+            <tr>
+                <td>Computer</td>
+                <td>Desktop audio playback</td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>Fun Fact or Tip</h2>
+        <div class="fun-fact">
+            <strong>Tip</strong>
+            <p>
+                Eliminate distractions, use good headphones, and listen actively to appreciate music more deeply.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <a href="Index.html">Back to Homepage</a>
+    </footer>
+
+</div>
+
+  <button id="funBtn">fun</button>
+
+<script>
+    const toggleBtn = document.getElementById("modeToggle");
+    const body = document.body;
+    const html = document.documentElement;
+
+    if (localStorage.getItem("theme") === "dark") {
+        body.classList.add("dark");
+        html.classList.add("dark");
+        toggleBtn.textContent = "☀️ Light Mode";
+    } else {
+        body.classList.add("light");
+        html.classList.remove("dark");
+        toggleBtn.textContent = "🌙 Dark Mode";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+        const isDark = body.classList.toggle("dark");
+        html.classList.toggle("dark");
+        body.classList.toggle("light", !isDark);
+
+        if (isDark) {
+            localStorage.setItem("theme", "dark");
+            toggleBtn.textContent = "☀️ Light Mode";
+        } else {
+            localStorage.setItem("theme", "light");
+            toggleBtn.textContent = "🌙 Dark Mode";
+        }
+    });
+
+    let clickCount = 0;
+    let isDragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+funBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  clickCount++;
+  if (clickCount === 2) {
+    window.location.href = "TikTacToe.html";
+    clickCount = 0;
+  }
+});
+
+    funBtn.addEventListener("mousedown", (e) => {
+      isDragging = true;
+      offsetX = e.clientX - funBtn.offsetLeft;
+      offsetY = e.clientY - funBtn.offsetTop;
+    });
+
+    document.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+      funBtn.style.left = e.clientX - offsetX + "px";
+      funBtn.style.top = e.clientY - offsetY + "px";
+    });
+
+    document.addEventListener("mouseup", () => {
+      isDragging = false;
+    });
+</script>
+
+</body>
+</html>

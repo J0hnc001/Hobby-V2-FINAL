@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac Toe</title>
+
+<link rel="stylesheet" href="Index.css">
+
+    <script>
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
+
+<style>
+@media screen and (max-width: 992px) {
+  #tictactoeContainer {
+    display: none !important;
+  }
+}
+
+#tictactoeContainer {
+  width: 28.125rem;
+  margin: 3rem auto;
+  text-align: center;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 1.25rem auto;
+  background-color: #101010;
+}
+
+td {
+  width: 9.375rem;
+  height: 9.375rem;
+  text-align: center;
+  font-size: 4.5rem;
+  border: 1px solid #333;
+  cursor: pointer;
+}
+
+#tictactoe-scoreboard {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.player-symbol,
+.bot-symbol {
+  color: #fdd33c;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">My Hobbies</div>
+  <ul class="nav-links">
+    <li><a href="Index.html">Home</a></li>
+    <li><a href="Hobby 1.html">1st Hobby</a></li>
+    <li><a href="Hobby 2.html">2nd Hobby</a></li>
+    <li><a href="Hobby 3.html">3rd Hobby</a></li>
+    <li><a href="Shop.html">Shop</a></li>
+  </ul>
+  <button id="modeToggle" class="mode-btn">🌙 Dark Mode</button>
+</nav>
+
+<div id="tictactoeContainer">
+  <table>
+    <tr>
+      <td id="tictactoe-cell-0-0"></td>
+      <td id="tictactoe-cell-0-1"></td>
+      <td id="tictactoe-cell-0-2"></td>
+    </tr>
+    <tr>
+      <td id="tictactoe-cell-1-0"></td>
+      <td id="tictactoe-cell-1-1"></td>
+      <td id="tictactoe-cell-1-2"></td>
+    </tr>
+    <tr>
+      <td id="tictactoe-cell-2-0"></td>
+      <td id="tictactoe-cell-2-1"></td>
+      <td id="tictactoe-cell-2-2"></td>
+    </tr>
+  </table>
+
+  <div id="tictactoe-scoreboard">
+    <span id="tictactoe-player-score">Player: 0</span>
+    <span id="tictactoe-draw-score">Draws: 0</span>
+    <span id="tictactoe-bot-score">Bot: 0</span>
+  </div>
+</div>
+
+<script>
+let tictactoePlayerTurnFlag = true;
+
+let tictactoeBoard = [
+  ["", "", ""],
+  ["", "", ""],
+  ["", "", ""]
+];
+
+const tictactoePlayerSymbol = "X";
+const tictactoeBotSymbol = "O";
+
+let tictactoePlayerWins = 0;
+let tictactoeDraws = 0;
+let tictactoeBotWins = 0;
+
+function tictactoeDisplayBoard() {
+  for (let i = 0; i < 3; i++) {
+    for (let j = 0; j < 3; j++) {
+      const cell = document.getElementById(`tictactoe-cell-${i}-${j}`);
+      cell.textContent = tictactoeBoard[i][j];
+      cell.classList.remove("player-symbol", "bot-symbol");
+
+      if (tictactoeBoard[i][j] === tictactoePlayerSymbol) {
+        cell.classList.add("player-symbol");
+      } else if (tictactoeBoard[i][j] === tictactoeBotSymbol) {
+        cell.classList.add("bot-symbol");
+      }
+    }
+  }
+}
+
+for (let i = 0; i < 3; i++) {
+  for (let j = 0; j < 3; j++) {
+    document
+      .getElementById(`tictactoe-cell-${i}-${j}`)
+      .addEventListener("click", () => tictactoePlayerTurn(i, j));
+  }
+}
+
+function tictactoeUpdateScoreboard() {
+  document.getElementById("tictactoe-player-score").textContent = `Player: ${tictactoePlayerWins}`;
+  document.getElementById("tictactoe-draw-score").textContent = `Draws: ${tictactoeDraws}`;
+  document.getElementById("tictactoe-bot-score").textContent = `Bot: ${tictactoeBotWins}`;
+}
+
+function tictactoeCheckWinner(symbol) {
+  for (let i = 0; i < 3; i++) {
+    if (
+      tictactoeBoard[i][0] === symbol &&
+      tictactoeBoard[i][1] === symbol &&
+      tictactoeBoard[i][2] === symbol
+    ) return true;
+  }
+
+  for (let j = 0; j < 3; j++) {
+    if (
+      tictactoeBoard[0][j] === symbol &&
+      tictactoeBoard[1][j] === symbol &&
+      tictactoeBoard[2][j] === symbol
+    ) return true;
+  }
+
+  if (
+    tictactoeBoard[0][0] === symbol &&
+    tictactoeBoard[1][1] === symbol &&
+    tictactoeBoard[2][2] === symbol
+  ) return true;
+
+  if (
+    tictactoeBoard[0][2] === symbol &&
+    tictactoeBoard[1][1] === symbol &&
+    tictactoeBoard[2][0] === symbol
+  ) return true;
+
+  return false;
+}
+
+function tictactoeCheckDraw() {
+  return tictactoeBoard.flat().every(cell => cell !== "");
+}
+
+function tictactoePlayerTurn(row, col) {
+  if (tictactoePlayerTurnFlag && tictactoeBoard[row][col] === "") {
+    tictactoeBoard[row][col] = tictactoePlayerSymbol;
+    tictactoeDisplayBoard();
+
+    if (tictactoeCheckWinner(tictactoePlayerSymbol)) {
+      alert("You win!");
+      tictactoePlayerWins++;
+      tictactoeUpdateScoreboard();
+      tictactoeResetGame();
+    } else if (tictactoeCheckDraw()) {
+      alert("Draw!");
+      tictactoeDraws++;
+      tictactoeUpdateScoreboard();
+      tictactoeResetGame();
+    } else {
+      tictactoePlayerTurnFlag = false;
+      setTimeout(tictactoeBotTurn, 400);
+    }
+  }
+}
+
+function tictactoeBotTurn() {
+  let bestScore = -Infinity;
+  let bestMove;
+
+  for (let i = 0; i < 3; i++) {
+    for (let j = 0; j < 3; j++) {
+      if (tictactoeBoard[i][j] === "") {
+        tictactoeBoard[i][j] = tictactoeBotSymbol;
+        let score = tictactoeMinimax(tictactoeBoard, 0, false);
+        tictactoeBoard[i][j] = "";
+        if (score > bestScore) {
+          bestScore = score;
+          bestMove = { row: i, col: j };
+        }
+      }
+    }
+  }
+
+  tictactoeBoard[bestMove.row][bestMove.col] = tictactoeBotSymbol;
+  tictactoeDisplayBoard();
+
+  if (tictactoeCheckWinner(tictactoeBotSymbol)) {
+    alert("Bot wins!");
+    tictactoeBotWins++;
+    tictactoeUpdateScoreboard();
+    tictactoeResetGame();
+  } else if (tictactoeCheckDraw()) {
+    alert("Draw!");
+    tictactoeDraws++;
+    tictactoeUpdateScoreboard();
+    tictactoeResetGame();
+  } else {
+    tictactoePlayerTurnFlag = true;
+  }
+}
+
+function tictactoeMinimax(board, depth, isMaximizing) {
+  if (tictactoeCheckWinner(tictactoeBotSymbol)) return 1;
+  if (tictactoeCheckWinner(tictactoePlayerSymbol)) return -1;
+  if (tictactoeCheckDraw()) return 0;
+
+  if (isMaximizing) {
+    let best = -Infinity;
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        if (board[i][j] === "") {
+          board[i][j] = tictactoeBotSymbol;
+          best = Math.max(best, tictactoeMinimax(board, depth + 1, false));
+          board[i][j] = "";
+        }
+      }
+    }
+    return best;
+  } else {
+    let best = Infinity;
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        if (board[i][j] === "") {
+          board[i][j] = tictactoePlayerSymbol;
+          best = Math.min(best, tictactoeMinimax(board, depth + 1, true));
+          board[i][j] = "";
+        }
+      }
+    }
+    return best;
+  }
+}
+
+function tictactoeResetGame() {
+  tictactoeBoard = [
+    ["", "", ""],
+    ["", "", ""],
+    ["", "", ""]
+  ];
+  tictactoeDisplayBoard();
+  tictactoePlayerTurnFlag = true;
+}
+
+tictactoeDisplayBoard();
+tictactoeUpdateScoreboard();
+
+    const toggleBtn = document.getElementById("modeToggle");
+    const body = document.body;
+    const html = document.documentElement;
+
+    if (localStorage.getItem("theme") === "dark") {
+        body.classList.add("dark");
+        html.classList.add("dark");
+        toggleBtn.textContent = "☀️ Light Mode";
+    } else {
+        body.classList.add("light");
+        html.classList.remove("dark");
+        toggleBtn.textContent = "🌙 Dark Mode";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+        const isDark = body.classList.toggle("dark");
+        html.classList.toggle("dark");
+        body.classList.toggle("light", !isDark);
+
+        if (isDark) {
+            localStorage.setItem("theme", "dark");
+            toggleBtn.textContent = "☀️ Light Mode";
+        } else {
+            localStorage.setItem("theme", "light");
+            toggleBtn.textContent = "🌙 Dark Mode";
+        }
+    });
+
+</script>
+
+</body>
+</html>
